@@ -1345,5 +1345,38 @@
         "from_team_id": null
       }
     ]
+  },
+  "2026-11-28": {
+    "date": "2026-11-28",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "活躍的小熊與左信中繼投手 Yarbrough 達成合約協議（消息來源）；來自 NPB 大三元最後一人的 Itoh 與小熊達成協議（消息來源）；熱爐傳聞：教士、小熊、Imanaga、Bieber、紅雀。",
+    "type": "offseason",
+    "transactions_count": 7,
+    "translated": true,
+    "news_count": 10,
+    "spotlight": [
+      {
+        "player_id": 678537,
+        "kind": "transaction",
+        "text": "亞利桑那響尾蛇簽下自由球員 RHP Kona Takahashi。",
+        "date": "2026-11-28",
+        "persons": [
+          {
+            "id": 678537,
+            "name": "Kona Takahashi"
+          }
+        ],
+        "to_team_id": 109,
+        "from_team_id": null
+      },
+      {
+        "player_id": 684007,
+        "kind": "news",
+        "text": "熱爐傳聞：教士、小熊、Imanaga、Bieber、紅雀",
+        "link": "https://www.mlb.com/news/mlb-rumors-and-2026-27-free-agent-news-november-27",
+        "date": "2026-11-28"
+      }
+    ]
   }
 }
