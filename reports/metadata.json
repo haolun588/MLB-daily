@@ -1378,5 +1378,15 @@
         "date": "2026-11-28"
       }
     ]
+  },
+  "2026-11-29": {
+    "date": "2026-11-29",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "明尼蘇達雙城與工具人 Sosa 達成 2 年合約協議（消息來源）；各隊在 2026 年最令人感恩的一刻；洋基在錯失兩位自由球員左牛棚後將如何轉向？。",
+    "type": "offseason",
+    "transactions_count": 4,
+    "translated": true,
+    "news_count": 12
   }
 }
