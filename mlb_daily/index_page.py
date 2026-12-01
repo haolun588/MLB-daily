@@ -3,7 +3,7 @@
 import sys
 from datetime import timedelta
 
-from . import htmlutil, leaders as leaders_mod, net, playoffs as playoffs_mod, previews, rosters, season as season_mod, standings as standings_mod, storage, timeutil, transactions as transactions_mod, translate, watchlist
+from . import htmlutil, leaders as leaders_mod, lockout as lockout_mod, net, playoffs as playoffs_mod, previews, rosters, season as season_mod, standings as standings_mod, storage, timeutil, transactions as transactions_mod, translate, watchlist
 from .config import _UNSET, DATE_KEY_RE, INDEX_PAGE_PATH, METADATA_PATH, SEASON_URL, WEEK_KEY_RE
 
 
@@ -67,6 +67,7 @@ def fallback_index_extras(now=None):
     now = now or timeutil.get_taipei_now()
     ctx = _fallback_roster_context(now.date())
     return {
+        "LOCKOUT": _safe_call("封館計數", lockout_mod.render_lockout, now.date()) or "",
         "UPCOMING": "",
         "STANDINGS": standings_mod.render_standings_aside(
             None, ctx["season"], ctx["rosterType"] == "active" and not _regular_final(ctx["season"], now.date()),
@@ -109,7 +110,8 @@ def build_index_extras(now=None):
     aside = _safe_call("戰績渲染", standings_mod.render_standings_aside, standings, season, title_in_season, now, leaders_card)
     if not aside:
         aside = standings_mod.render_standings_aside(None, season, title_in_season, now, leaders_card)
-    return {"UPCOMING": upcoming, "STANDINGS": aside, "STANDINGS_UI": standings_mod.render_standings_fab()}
+    lockout = _safe_call("封館計數", lockout_mod.render_lockout, today) or ""
+    return {"LOCKOUT": lockout, "UPCOMING": upcoming, "STANDINGS": aside, "STANDINGS_UI": standings_mod.render_standings_fab()}
 
 
 def _offseason_counts(entry):
@@ -223,6 +225,7 @@ def render_index(metadata, extras=None):
     每次由 templates/index.html 全量重新產生。extras 為 build_index_extras 的結果（None 時不輸出側欄與補充區塊）。"""
     extras = extras or {}
     side_slots = {
+        "LOCKOUT": extras.get("LOCKOUT", ""),
         "UPCOMING": extras.get("UPCOMING", ""),
         "STANDINGS": extras.get("STANDINGS", ""),
         "STANDINGS_UI": extras.get("STANDINGS_UI", ""),

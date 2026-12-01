@@ -231,6 +231,7 @@ DAILY_SNAPSHOT_SCHEMA = 1
 WEEKLY_DIR = os.path.join(REPORTS_DIR, "weekly")
 WEEKLY_INDEX_PATH = os.path.join(WEEKLY_DIR, "index.json")
 OFFSEASON_CALENDAR_PATH = os.path.join("settings", "offseason_calendar.json")
+LOCKOUT_PATH = os.path.join("settings", "lockout.json")
 WEEK_KEY_RE = re.compile(r"^(\d{4})-W(\d{2})$")
 WEEKLY_NEWS_LIMIT = 10
 WEEKLY_NEWS_WATCHLIST_BONUS = 2  # 提到台日韓追蹤球員

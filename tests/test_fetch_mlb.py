@@ -1599,7 +1599,10 @@ class XssSweepTests(MlbTestBase):
         }
         out = fetch_mlb.render_index(db)
         self.assertNotIn("<script>alert", out)
-        self.assertNotIn("<img", out)  # 首頁沒有任何圖片標籤
+        # 首頁只允許站內 assets/ 圖片（外部來源的 <img> 一律不得出現）
+        for src in re.findall(r'<img[^>]*?src="([^"]*)"', out):
+            self.assertTrue(src.startswith("assets/"), src)
+        self.assertNotIn("<img src=x", out)
         self.assertNotIn('" onmouseover', out)
         self.assertIn("&amp;", out)
 

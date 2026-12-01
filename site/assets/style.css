@@ -2165,3 +2165,45 @@ img { max-width: 100%; height: auto; }
 }
 
 .po-mini-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 封館計數 ---------- */
+.lockout-wrap { margin-top: 14px; }
+.lockout-ice { display: block; width: 100%; height: 14px; position: relative; z-index: 1; }
+.lockout-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 20px;
+  align-items: center;
+  margin-top: -14px;
+  padding: 34px 20px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid #9fd3ee;
+  border-radius: var(--radius);
+}
+.lockout-lbl { font-size: 0.8125rem; color: var(--text-2); }
+.lockout-days { display: flex; align-items: baseline; gap: 8px; }
+.lockout-num { font: 700 4rem/1 var(--font-mono); font-variant-numeric: tabular-nums; color: #cfeaf7; }
+.lockout-unit { font-size: 1.125rem; color: var(--text-2); }
+.lockout-tally { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.lockout-tally svg { display: block; flex: none; }
+.lockout-desc, .lockout-note { margin: 10px 0 0; font-size: 0.8125rem; line-height: 1.6; color: var(--text-2); }
+.lockout-art { position: relative; container-type: inline-size; border-radius: var(--radius); overflow: hidden; }
+.lockout-art img { display: block; width: 100%; height: auto; }
+.lockout-sign {
+  position: absolute; left: 23%; top: 26.8%;
+  font-family: var(--font-sans); font-weight: 900; color: #2b2622; line-height: 1; white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  font-size: 5.6cqw; letter-spacing: 0.08em;
+}
+.lockout-art .lockout-bar { position: absolute; inset: 0; clip-path: inset(0 77.9% 0 19.3%); }
+
+@media (max-width: 640px) {
+  .lockout-card { grid-template-columns: 1fr; }
+  .lockout-art { width: 100%; max-width: 360px; margin: 0 auto; }
+}
+
+@media (prefers-color-scheme: light) {
+  .lockout-num { color: #2a7fa8; }
+  .lockout-tally path { stroke: #6b717b; }
+}
