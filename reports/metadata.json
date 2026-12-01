@@ -1388,5 +1388,38 @@
     "transactions_count": 4,
     "translated": true,
     "news_count": 12
+  },
+  "2026-11-30": {
+    "date": "2026-11-30",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "教士在短短一小時內從安靜的旁觀者變成自由市場的震撼彈；掌握你可能在假期中錯過的所有球員異動；熱爐傳聞：藍鳥、洋基、Dylan Crews、紅雀、Woodruff。",
+    "type": "offseason",
+    "transactions_count": 24,
+    "translated": true,
+    "news_count": 12,
+    "spotlight": [
+      {
+        "player_id": 807747,
+        "kind": "transaction",
+        "text": "芝加哥白襪將右外野手 Rikuu Nishida 指定讓渡。",
+        "date": "2026-11-30",
+        "persons": [
+          {
+            "id": 807747,
+            "name": "Rikuu Nishida"
+          }
+        ],
+        "to_team_id": 145,
+        "from_team_id": null
+      },
+      {
+        "player_id": 673548,
+        "kind": "news",
+        "text": "教士連續出擊延攬 Seiya Suzuki（消息來源）",
+        "link": "https://www.mlb.com/news/seiya-suzuki-padres-free-agent-contract",
+        "date": "2026-11-30"
+      }
+    ]
   }
 }
