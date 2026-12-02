@@ -1421,5 +1421,56 @@
         "date": "2026-11-30"
       }
     ]
+  },
+  "2026-12-01": {
+    "date": "2026-12-01",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "皇家與外野手 Straw 達成協議（消息來源）；光芒以1年合約將 Boyd 納入先發輪值，並與 Springs、Littell 再續前緣（消息來源）；Chourio 在委內瑞拉全壘打大賽奪冠，再添一座獎盃。",
+    "type": "offseason",
+    "transactions_count": 42,
+    "translated": true,
+    "news_count": 12,
+    "spotlight": [
+      {
+        "player_id": 673548,
+        "kind": "transaction",
+        "text": "聖地牙哥教士簽下自由球員右外野手 Seiya Suzuki。",
+        "date": "2026-12-01",
+        "persons": [
+          {
+            "id": 673548,
+            "name": "Seiya Suzuki"
+          }
+        ],
+        "to_team_id": 135,
+        "from_team_id": null
+      },
+      {
+        "player_id": 807747,
+        "kind": "transaction",
+        "text": "科羅拉多洛磯將左投 Garrett Brewer 交易至芝加哥白襪，換取右外野手 Rikuu Nishida。",
+        "date": "2026-12-01",
+        "persons": [
+          {
+            "id": 807747,
+            "name": "Rikuu Nishida"
+          },
+          {
+            "id": 838104,
+            "name": "Garrett Brewer"
+          }
+        ],
+        "to_team_id": 115,
+        "from_team_id": 145
+      },
+      {
+        "player_id": 684007,
+        "kind": "news",
+        "text": "遊騎兵以3年合約將 Imanaga 納入先發輪值",
+        "link": "https://www.mlb.com/news/shota-imanaga-rangers-contract",
+        "date": "2026-12-01"
+      }
+    ]
   }
 }
