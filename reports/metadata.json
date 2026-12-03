@@ -1472,5 +1472,15 @@
         "date": "2026-12-01"
       }
     ]
+  },
+  "2026-12-02": {
+    "date": "2026-12-02",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "澳洲棒球聯盟現在可在 MLB.TV 觀看；遊玩 Daily Walkoff：關於你最愛球隊的冷知識，每週 7 天；每支球隊的退休背號。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 12
   }
 }
