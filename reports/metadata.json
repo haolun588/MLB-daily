@@ -1482,5 +1482,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 12
+  },
+  "2026-12-03": {
+    "date": "2026-12-03",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "休賽季，無重大消息",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 0
   }
 }
