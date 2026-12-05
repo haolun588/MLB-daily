@@ -1492,5 +1492,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 0
+  },
+  "2026-12-04": {
+    "date": "2026-12-04",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "這些小聯盟球場正以令人驚豔的節慶燈光秀散播歡樂；Mark Buehrle 不需要絢麗的球風就夠資格進入名人堂；12月4日出生的最棒棒球選手。",
+    "type": "offseason",
+    "transactions_count": 1,
+    "translated": true,
+    "news_count": 5
   }
 }
