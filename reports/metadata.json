@@ -1502,5 +1502,15 @@
     "transactions_count": 1,
     "translated": true,
     "news_count": 5
+  },
+  "2026-12-05": {
+    "date": "2026-12-05",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "12月5日出生的棒球好手；紳士們，啟動你們的 Turbo Tubs！雙城小聯盟球隊為27賽季推出全新識別；前救援王 Estévez 成為 13 位舊金山巨人非名單受邀球員之一。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 9
   }
 }
