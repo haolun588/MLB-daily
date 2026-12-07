@@ -1512,5 +1512,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 9
+  },
+  "2026-12-06": {
+    "date": "2026-12-06",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "12月6日出生的最佳棒球選手；每一位名人堂當代年代候選人的入選理由；緬懷Lou Gehrig特別的名人堂選舉。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 5
   }
 }
