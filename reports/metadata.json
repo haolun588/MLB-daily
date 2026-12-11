@@ -1552,5 +1552,15 @@
     "transactions_count": 62,
     "translated": true,
     "news_count": 8
+  },
+  "2026-12-10": {
+    "date": "2026-12-10",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "每支球隊歷史上最佳的菜鳥球季；每個農場系統中最年輕的百大打者新秀；運動家在規則五選秀小聯盟階段選回熟悉的面孔 Pérez。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 12
   }
 }
