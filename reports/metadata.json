@@ -1582,5 +1582,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 12
+  },
+  "2026-12-13": {
+    "date": "2026-12-13",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "12月13日：休賽季歷史上轟動的一天；MLB協助青少年俱樂部實現「Winter Wishes」心願；12月13日出生的最佳棒球選手。",
+    "type": "offseason",
+    "transactions_count": 1,
+    "translated": true,
+    "news_count": 8
   }
 }
