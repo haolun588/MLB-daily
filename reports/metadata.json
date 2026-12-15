@@ -1592,5 +1592,15 @@
     "transactions_count": 1,
     "translated": true,
     "news_count": 8
+  },
+  "2026-12-14": {
+    "date": "2026-12-14",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "每支球隊歷史上最佳的一壘手；Mariano Rivera 和 Barry Bonds 曾正面交手過一次。以下是當時的經過；12月14日出生的最佳棒球選手。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 9
   }
 }
