@@ -1602,5 +1602,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 9
+  },
+  "2026-12-15": {
+    "date": "2026-12-15",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "Piazza 在 LA 擊出過許多精彩的 HR，但像這樣的一支只有這麼一次；守護者挺過了 2007 年球季開幕戰因大雪打亂的風雨；老虎與 Red Wings 協助孩子們實現節慶願望。",
+    "type": "offseason",
+    "transactions_count": 1,
+    "translated": true,
+    "news_count": 10
   }
 }
