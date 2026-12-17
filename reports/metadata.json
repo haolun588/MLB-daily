@@ -1612,5 +1612,15 @@
     "transactions_count": 1,
     "translated": true,
     "news_count": 10
+  },
+  "2026-12-16": {
+    "date": "2026-12-16",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "12月17日出生的最佳棒球員；華盛頓市議會批准4.1億美元債券用於國民球場升級；熟悉的面孔回歸，水手公布2027年教練團陣容。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 7
   }
 }
