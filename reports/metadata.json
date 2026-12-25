@@ -1692,5 +1692,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 6
+  },
+  "2026-12-24": {
+    "date": "2026-12-24",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "耗時85分鐘的打席；這些是每個州最受歡迎的小聯盟球員；平安夜出生的最佳棒球選手。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 8
   }
 }
