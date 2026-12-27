@@ -1712,5 +1712,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 7
+  },
+  "2026-12-26": {
+    "date": "2026-12-26",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "每支大聯盟球隊最近一次的無安打比賽；名人堂選票上每位球員的一項酷炫數據；聽激勵人心的 Jim Abbott 解釋「我那隻小手教導我的事」。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 10
   }
 }
