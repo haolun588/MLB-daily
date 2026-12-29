@@ -46,6 +46,10 @@
 - 少輪詢：背景工作完成會自動通知，不要反覆查狀態。
 - 一個功能完成後開新 session 處理下一個功能。
 
+## 啟用的使用者層級模組
+
+@~/.claude/modules/gemini-review.md
+
 ## 專案慣例
 
 - 每次 commit 完直接 push 到 `origin main`，不再詢問。
