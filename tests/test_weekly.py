@@ -723,6 +723,35 @@ class GenerateWeeklyTests(base.MlbTestBase):
         self.assertIsNone(fetch_mlb.latest_weekly_entry())
 
 
+    def test_save_weekly_index_aborts_on_unreadable_or_bad_index(self):
+        path = self.site / "reports" / "weekly" / "index.json"
+        path.parent.mkdir(parents=True)
+        for text in ("{oops", "[]", "{}", '{"weeks": 5}'):
+            path.write_text(text, encoding="utf-8")
+            with self.assertRaises(ValueError) as cm:
+                fetch_mlb.save_weekly_index({"week": WEEK})
+            self.assertIn("index.json", str(cm.exception))
+            self.assertEqual(path.read_text(encoding="utf-8"), text)
+        text = '{"weeks": [{"week": "2026-W46"}]}'
+        path.write_text(text, encoding="utf-8")
+        real_open = open
+
+        def fake_open(file, mode="r", *a, **kw):
+            if str(file).endswith("index.json") and "r" in mode:
+                raise PermissionError("denied")
+            return real_open(file, mode, *a, **kw)
+
+        with mock.patch("builtins.open", side_effect=fake_open):
+            with self.assertRaises(ValueError) as cm:
+                fetch_mlb.save_weekly_index({"week": WEEK})
+        self.assertIn("denied", str(cm.exception))
+        self.assertEqual(path.read_text(encoding="utf-8"), text)
+
+    def test_save_weekly_index_creates_missing_file(self):
+        fetch_mlb.save_weekly_index({"week": WEEK})
+        self.assertEqual(fetch_mlb.load_weekly_index(), {"weeks": [{"week": WEEK}]})
+
+
 # ---------------------------------------------------------------- 首頁與存檔頁連結
 class IndexLinkTests(base.MlbTestBase):
     ENTRY = {"week": WEEK, "start": "2026-11-16", "end": "2026-11-22", "days": 4, "tx_count": 12,

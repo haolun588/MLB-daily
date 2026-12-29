@@ -343,7 +343,8 @@ def match_transactions(raw_tx, wl):
     """從未經大聯盟過濾的 transactions 陣列挑出名單球員的異動（含下放、指派小聯盟等）。
 
     API 多人交易會各人一筆、描述相同：依描述合併，persons 為該描述所有球員，任一人在名單即入選。
-    回傳與 filter_major_league_transactions 相同形狀的 dict list（可沿用翻譯與 render_tx_description）。"""
+    回傳與 filter_major_league_transactions 相同形狀的 dict list（可沿用翻譯與 render_tx_description），
+    另有 player_teams：{名單球員 id: [to_team_id, from_team_id]}，取自該球員本人的同一筆紀錄。"""
     if not wl:
         return []
     groups = {}
@@ -378,8 +379,26 @@ def match_transactions(raw_tx, wl):
             "date": txs[0].get("date"),
             "type_code": txs[0].get("typeCode"),
         }
-        if players_in_transaction(entry, wl):
+        ids = players_in_transaction(entry, wl)
+        if ids:
+            entry["player_teams"] = _own_directions(txs, ids)
             out.append(entry)
+    return out
+
+
+def _own_directions(txs, ids):
+    """{球員 id: [to_team_id, from_team_id]}：只用該球員本人的紀錄，兩值取自同一筆（優先有 toTeam 的紀錄）；
+    本人紀錄都沒有球隊的球員不列。"""
+    def _team(t, key):
+        return t[key].get("id") if isinstance(t.get(key), dict) else None
+
+    out = {}
+    for pid in ids:
+        own = [[_team(t, "toTeam"), _team(t, "fromTeam")] for t in txs
+               if isinstance(t.get("person"), dict) and htmlutil._int_id(t["person"].get("id")) == pid]
+        pair = next((p for p in own if p[0] is not None), None) or next((p for p in own if p[1] is not None), None)
+        if pair:
+            out[pid] = pair
     return out
 
 
@@ -535,8 +554,9 @@ def fetch_minor_game_lines(date_str, wl):
 def build_spotlight(date_str, wl, tx_matches=(), news_matches=(), game_lines=()):
     """組成 metadata `spotlight` 清單（純文字，渲染時才 escape）。呼叫時機須在翻譯之後（優先取譯文）。
 
-    - transaction：{"player_id", "kind", "text", "date", "persons", "to_team_id", "from_team_id", "also_player_ids"?}，
-      每筆異動只存一次，歸第一位名單球員；其餘名單球員在 also_player_ids，渲染時顯示「（同上則異動）」。
+    - transaction：{"player_id", "kind", "text", "date", "persons", "to_team_id", "from_team_id", "also_player_ids"?,
+      "player_teams"?}，每筆異動只存一次，歸第一位名單球員；其餘名單球員在 also_player_ids，渲染時顯示「（同上則異動）」。
+      player_teams（只在有 also_player_ids 時）：{"<球員 id 字串>": [to_team_id, from_team_id]}，各名單球員自己的方向。
     - news：{"player_id", "kind", "text", "link", "date", "also_player_ids"?}，一則新聞只列一次，歸第一位名單球員。
     - game：{"player_id", "kind", "batting", "pitching", "team_id", "date"}；小聯盟另有 level、team_name、opponent、is_home。"""
     entries = []
@@ -553,6 +573,10 @@ def build_spotlight(date_str, wl, tx_matches=(), news_matches=(), game_lines=())
         }
         if len(ids) > 1:
             entry["also_player_ids"] = list(ids[1:])
+            own = tx.get("player_teams") or {}
+            teams = {str(i): list(own[i]) for i in ids if i in own}  # JSON 的鍵一律是字串
+            if teams:
+                entry["player_teams"] = teams
         entries.append(entry)
     for n, ids in news_matches:
         entry = {"player_id": ids[0], "kind": "news", "text": n.get("title_zh") or n["title"],
@@ -574,23 +598,41 @@ def build_spotlight(date_str, wl, tx_matches=(), news_matches=(), game_lines=())
 _KIND_ORDER = {"transaction": 0, "tx_ref": 0, "news": 1, "news_ref": 1, "game": 2}
 
 
+def _player_direction(entry, pid):
+    """異動條目中球員 pid 的 (to_team_id, from_team_id)；沒有 player_teams 或格式不符時退回條目本身的值。"""
+    teams = entry.get("player_teams")
+    pair = teams.get(str(pid)) if isinstance(teams, dict) else None
+    if (isinstance(pair, list) and len(pair) == 2 and any(v is not None for v in pair)
+            and all(v is None or htmlutil._int_id(v) is not None for v in pair)):
+        return pair[0], pair[1]
+    return entry.get("to_team_id"), entry.get("from_team_id")
+
+
 def _group_by_player(entries, wl):
-    """依球員分組並排序（台灣 → 日本 → 韓國，再依名單順序）；回傳 [(球員 dict, [entry])]。名單外或格式錯誤者略過。"""
+    """依球員分組並排序（台灣 → 日本 → 韓國，再依名單順序）；回傳 [(球員 dict, [entry])]。名單外或格式錯誤者略過。
+    新聞／異動的主球員已不在名單時，改由 also_player_ids 中第一位仍在名單者取得完整條目（複本，不改原條目）。"""
     grouped = {}
     for e in entries or []:
         if not isinstance(e, dict):
             continue
         pid = htmlutil._int_id(e.get("player_id"))
-        if pid in wl:
-            grouped.setdefault(pid, []).append(e)
         ref_kind = {"news": "news_ref", "transaction": "tx_ref"}.get(e.get("kind"))
-        if ref_kind and isinstance(e.get("also_player_ids"), list):
-            for other in e["also_player_ids"]:
-                oid = htmlutil._int_id(other)
-                if oid in wl and oid != pid:  # 其餘球員只放「同上」參照，不重複標題與連結
-                    grouped.setdefault(oid, []).append({
-                        "kind": ref_kind, "date": e.get("date"),
-                        "to_team_id": e.get("to_team_id"), "from_team_id": e.get("from_team_id")})
+        also = e.get("also_player_ids") if ref_kind else None
+        others = [htmlutil._int_id(o) for o in also] if isinstance(also, list) else []
+        owner = next((i for i in [pid] + others if i in wl), None)
+        if owner is None:
+            continue
+        item = e
+        if owner != pid:
+            item = {**e, "player_id": owner}
+            if ref_kind == "tx_ref":
+                item["to_team_id"], item["from_team_id"] = _player_direction(e, owner)
+        grouped.setdefault(owner, []).append(item)
+        for oid in dict.fromkeys(others):
+            if oid in wl and oid != owner:  # 其餘球員只放「同上」參照，不重複標題與連結
+                to_id, from_id = _player_direction(e, oid)
+                grouped.setdefault(oid, []).append({
+                    "kind": ref_kind, "date": e.get("date"), "to_team_id": to_id, "from_team_id": from_id})
     order = {pid: i for i, pid in enumerate(wl)}
     pids = sorted(grouped, key=lambda pid: (REGION_ORDER[wl[pid]["region"]], order[pid]))
     return [(wl[pid], grouped[pid]) for pid in pids]

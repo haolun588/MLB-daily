@@ -41,7 +41,8 @@ def resolve_roster_context(today, season_data=_UNSET):
     回傳 dict：rosterType（active／40Man）、season（數據賽季 statsSeason）、rosterSeason（名單 season 參數）。
     快取啟用（cli.main）時，同一天只算一次，結果存進 data/season_cache.json 供各步驟共用。
     賽季 API 失敗時沿用快取的賽季日期；快取也沒有則退回以月份推估並印 warning（此結果不寫入快取）。
-    日期上落在賽季中時，另查例行賽賽程確認開季真的發生（停擺防護）；查詢失敗則依日期判為賽季中。
+    日期上落在賽季中時，另查例行賽賽程確認開季真的發生（停擺防護）；查詢失敗則依日期判為賽季中
+    （此結果不寫入快取，同一天的後續步驟會重新查詢）。
     season_data：呼叫端已取得的 /seasons/{today.year} 回應（可為 None 代表已失敗）；省略時自行請求。
     """
     cached = season_mod.get_context(today)
@@ -57,6 +58,7 @@ def resolve_roster_context(today, season_data=_UNSET):
             return {"rosterType": "40Man", "season": year, "rosterSeason": year}
         return {"rosterType": "40Man", "season": year - 1, "rosterSeason": year}
     start, end = dates
+    confirmed = True
     if today < start:
         ctx = {"rosterType": "40Man", "season": year - 1, "rosterSeason": year}
     elif today > end:
@@ -68,9 +70,11 @@ def resolve_roster_context(today, season_data=_UNSET):
             ctx = {"rosterType": "40Man", "season": year - 1, "rosterSeason": year}
         else:
             if started is None:
+                confirmed = False
                 print(f"Warning: 無法確認 {year} 賽季是否已開打，依日期判為賽季中。", file=sys.stderr)
             ctx = {"rosterType": "active", "season": year, "rosterSeason": year}
-    season_mod.set_context(today, ctx)
+    if confirmed:
+        season_mod.set_context(today, ctx)
     return ctx
 
 

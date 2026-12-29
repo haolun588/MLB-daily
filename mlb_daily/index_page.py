@@ -275,7 +275,6 @@ def _write_index(metadata_db):
     # 戰績側欄、今日預告／休賽季區塊：任何失敗都不得影響戰報與 metadata（各區塊已各自隔離，這裡再兜底）
     extras = _safe_call("首頁補充區塊", build_index_extras) or _safe_call("首頁側欄錯誤版", fallback_index_extras)
 
-    # 首頁每次由模板與 metadata 全量重新產生
-    with open(INDEX_PAGE_PATH, "w", encoding="utf-8") as f:
-        f.write(render_index(metadata_db, extras))
+    # 首頁每次由模板與 metadata 全量重新產生；先完成渲染再原子取代，渲染失敗不會清空既有首頁
+    storage.write_text_atomic(INDEX_PAGE_PATH, render_index(metadata_db, extras))
     print("Successfully updated index.html index page.")

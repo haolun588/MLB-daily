@@ -724,6 +724,61 @@ class BuildAndRenderTests(unittest.TestCase):
         self.assertIn("李政厚", html)
         self.assertEqual(html.count('class="spot-group"'), 3)
 
+    def _swap_spot(self):
+        desc = "Houston Astros traded RHP Kai-Wei Teng to Detroit Tigers for 2B Hao-Yu Lee."
+        raw = [
+            {"description": desc, "date": DATE, "typeCode": "TR", "person": {"id": TENG, "fullName": "Kai-Wei Teng"},
+             "toTeam": {"id": 116}, "fromTeam": {"id": 117}},
+            {"description": desc, "date": DATE, "typeCode": "TR", "person": {"id": HAOYU, "fullName": "Hao-Yu Lee"},
+             "toTeam": {"id": 117}, "fromTeam": {"id": 116}},
+        ]
+        matched = self.w.match_transactions(raw, self.wl)
+        self.assertEqual((matched[0]["to_team_id"], matched[0]["from_team_id"]), (116, 117))  # 既有欄位不變
+        return json.loads(json.dumps(self.w.build_spotlight(DATE, self.wl, matched)))
+
+    def _teams(self, spot, wl):
+        return {p["id"]: self.w._player_team_id(items) for p, items in self.w._group_by_player(spot, wl)}
+
+    def test_swapped_players_each_get_own_new_team(self):
+        spot = self._swap_spot()
+        self.assertEqual(spot[0]["player_teams"], {str(TENG): [116, 117], str(HAOYU): [117, 116]})
+        self.assertEqual(self._teams(spot, self.wl), {TENG: 116, HAOYU: 117})
+
+    def test_player_direction_uses_one_record_per_player(self):
+        desc = "trade"
+        raw = [{"description": desc, "person": {"id": TENG, "fullName": "Kai-Wei Teng"}, "fromTeam": {"id": 117}},
+               {"description": desc, "person": {"id": TENG, "fullName": "Kai-Wei Teng"}, "toTeam": {"id": 116}},
+               {"description": desc, "person": {"id": HAOYU, "fullName": "Hao-Yu Lee"}}]
+        self.assertEqual(self.w.match_transactions(raw, self.wl)[0]["player_teams"], {TENG: [116, None]})
+
+    def test_old_or_bad_player_teams_fall_back(self):
+        base_entry = {"player_id": TENG, "kind": "transaction", "text": "x", "date": DATE, "also_player_ids": [HAOYU],
+                      "to_team_id": 116, "from_team_id": 117}
+        for bad in (None, "x", [], {str(HAOYU): "x"}, {str(HAOYU): [117]}, {str(HAOYU): [None, None]},
+                    {str(HAOYU): [{}, []]}):
+            entry = {**base_entry, "player_teams": bad}
+            self.assertEqual(self._teams([entry], self.wl), {TENG: 116, HAOYU: 116}, bad)
+        self.assertEqual(self._teams([base_entry], self.wl), {TENG: 116, HAOYU: 116})
+
+    def test_primary_left_watchlist_first_remaining_gets_full_entry(self):
+        wl = {k: v for k, v in self.wl.items() if k != TENG}
+        spot = self._swap_spot()
+        spot.append({"player_id": TENG, "kind": "news", "text": "共同新聞", "link": "https://www.mlb.com/news/a",
+                     "date": DATE, "also_player_ids": ["bad", None, {}, HAOYU, HAOYU, OHTANI]})
+        before = json.loads(json.dumps(spot))
+        html = self.w.render_spotlight_section(spot, wl)
+        self.assertEqual(spot, before)  # 不就地修改
+        self.assertNotIn("同上則異動", html)
+        self.assertEqual(html.count("人事異動："), 1)
+        self.assertEqual(html.count("https://www.mlb.com/news/a"), 1)
+        self.assertEqual(html.count("新聞：（同上則新聞）"), 1)
+        self.assertLess(html.index("共同新聞"), html.index("大谷翔平"))  # 完整條目在 also 中第一位
+        self.assertEqual(self._teams(spot, wl)[HAOYU], 117)
+
+    def test_bad_also_player_ids_type_is_ignored(self):
+        entry = {"player_id": 1, "kind": "news", "text": "x", "date": DATE, "also_player_ids": 5}
+        self.assertEqual(self.w._group_by_player([entry], self.wl), [])
+
     def test_team_inferred_from_transaction(self):
         def head(**kw):
             e = {"player_id": TENG, "kind": "transaction", "text": "x", "date": DATE, **kw}

@@ -143,6 +143,16 @@ class ResolveContextTests(SeasonTestBase):
             if os.path.exists(self.cache_path):
                 os.remove(self.cache_path)
 
+    def test_schedule_failure_is_not_cached_and_retried_same_day(self):
+        self.enable()
+        self.net.schedule = None
+        self.assertEqual(self.resolve(date(2026, 4, 10))["rosterType"], "active")
+        self.assertIsNone(season.get_context(date(2026, 4, 10)))
+        self.net.schedule = {"dates": []}
+        expected = {"rosterType": "40Man", "season": 2025, "rosterSeason": 2026}
+        self.assertEqual(self.resolve(date(2026, 4, 10)), expected)
+        self.assertEqual(self.read_cache()["context"], {"date": "2026-04-10", "ctx": expected})
+
     def test_seasons_api_failure_uses_cached_dates(self):
         self.write_cache({"years": {"2026": {"regularSeasonStartDate": START, "postSeasonEndDate": END}}})
         self.net.seasons = {}

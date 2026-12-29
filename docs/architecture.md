@@ -147,11 +147,11 @@ CSS 一律放在 `assets/style.css`，不內嵌在各頁。戰報頁位於 `repo
 
 `spotlight` 每筆皆為純文字（渲染時才 `esc()`），共通欄位 `player_id`、`kind`、`date`：
 
-- `transaction`：`text`（譯文或英文原文）、`persons`（`[{id, name}]`，供替英文名加 Savant 連結）、`to_team_id`、`from_team_id`（供休賽季推算球隊）、選填 `also_player_ids`。
+- `transaction`：`text`（譯文或英文原文）、`persons`（`[{id, name}]`，供替英文名加 Savant 連結）、`to_team_id`、`from_team_id`（供休賽季推算球隊）、選填 `also_player_ids`、`player_teams`（只在有 `also_player_ids` 時：`{"<球員 id 字串>": [to_team_id, from_team_id]}`，各名單球員本人紀錄的方向，「同上」分組推算球隊用；缺欄位或格式不符則用條目的 `to_team_id`／`from_team_id`）。
 - `news`：`text`（標題）、`link`、選填 `also_player_ids`。
 - `game`：`batting`、`pitching`（文字或 null）、`team_id`（boxscore 所屬球隊）。
 
-一則異動或新聞涉及多位名單球員時只存一次，歸第一位球員，其餘球員放 `also_player_ids`，渲染時在其分組顯示「（同上則異動）」或「（同上則新聞）」。
+一則異動或新聞涉及多位名單球員時只存一次，歸第一位球員，其餘球員放 `also_player_ids`，渲染時在其分組顯示「（同上則異動）」或「（同上則新聞）」。第一位球員之後已不在名單時，改由 `also_player_ids` 中第一位仍在名單者顯示完整內容。
 
 舊資料缺少 `type`／`news_count` 等欄位時，首頁與存檔頁會以 `total_games` 推斷類型，缺欄位則省略該數字。
 
@@ -269,7 +269,7 @@ CSS 一律放在 `assets/style.css`，不內嵌在各頁。戰報頁位於 `repo
 | 開季前 | `40Man` | 前一年 |
 | 季後（含休賽季） | `40Man` | 當年（剛結束的球季） |
 
-賽季 API 失敗時以月份推估（4–10 月 active；11–12 月 40Man 當年；1–3 月 40Man 前一年）並印 warning。
+賽季 API 失敗時以月份推估（4–10 月 active；11–12 月 40Man 當年；1–3 月 40Man 前一年）並印 warning。停擺防護的開季賽程查詢失敗時依日期判為賽季中，但不寫入當日快取（`data/season_cache.json`），後續步驟會重新查詢。
 
 ### JSON 結構
 
@@ -355,7 +355,7 @@ CSS 一律放在 `assets/style.css`，不內嵌在各頁。戰報頁位於 `repo
 
 ### 週報索引 `reports/weekly/index.json`
 
-`{"weeks": [{"week", "start", "end", "days", "tx_count", "trade_count", "signing_count", "path", "generated_at"}]}`，不放進 `reports/metadata.json`。
+`{"weeks": [{"week", "start", "end", "days", "tx_count", "trade_count", "signing_count", "path", "generated_at"}]}`，不放進 `reports/metadata.json`。寫入時若索引檔存在但讀不到、JSON 損壞或格式不符，中止並保留原檔（只讀端仍視為空索引）。
 
 ---
 

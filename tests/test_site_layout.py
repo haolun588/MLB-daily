@@ -1,11 +1,14 @@
 """網站檔案集中在 site/ 的佈局測試：config 路徑常數、workflow 部署根目錄、首頁寫到 site/index.html。
 首頁測試在暫存目錄（MlbTestBase 會 chdir 進去）執行，不得寫入 repo。"""
 
+import contextlib
+import io
 import json
 import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_fetch_mlb as base  # noqa: E402
@@ -93,6 +96,24 @@ class IndexWrittenToSiteTests(base.MlbTestBase):
         # 暫存目錄根目錄不得出現產生檔
         self.assertFalse((self.tmp / "index.html").exists())
         self.assertEqual(sorted(p.name for p in self.tmp.iterdir()), ["site", "templates"])
+
+    def test_render_failure_keeps_existing_index_and_no_tmp(self):
+        before = (self.site / "index.html").read_bytes()
+        with mock.patch("mlb_daily.index_page.render_index", side_effect=RuntimeError("boom")), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(RuntimeError):
+                index_page.refresh_index_page()
+        self.assertEqual((self.site / "index.html").read_bytes(), before)
+        self.assertEqual(list(self.site.rglob("*.tmp")), [])
+
+    def test_replace_failure_keeps_existing_index_and_removes_tmp(self):
+        before = (self.site / "index.html").read_bytes()
+        with mock.patch("mlb_daily.storage.os.replace", side_effect=OSError("locked")), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(OSError):
+                index_page.refresh_index_page()
+        self.assertEqual((self.site / "index.html").read_bytes(), before)
+        self.assertEqual(list(self.site.rglob("*.tmp")), [])
 
     def test_update_index_page_writes_metadata_under_site_reports(self):
         index_page.update_index_page({"date": "2026-11-16", "total_games": 1, "postponed": 0, "summary": "x", "type": "season"})
