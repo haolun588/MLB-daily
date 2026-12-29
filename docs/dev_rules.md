@@ -59,6 +59,7 @@
      1. 依 `docs/dev_logs/README.md` 新增開發日誌（命名與內容格式以該檔為準，此處不重複）。
      2. 同步 `docs/progress.md`；若影響架構或規格，同步 `docs/architecture.md` 與本檔。
      3. 由 AI 自行 commit 並 push 到 `origin main`，並在回覆中附上 commit 的 `summary`（標題）與 `description`（詳細描述）。
+10. **Commit 前審查**：每次 commit 前依 `CLAUDE.md` 啟用的 gemini-review 模組送 Gemini 審查邏輯 bug（純文件改動除外），結果須逐條查證。
 
 ---
 
