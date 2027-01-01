@@ -1762,5 +1762,15 @@
     "transactions_count": 0,
     "translated": true,
     "news_count": 5
+  },
+  "2026-12-31": {
+    "date": "2026-12-31",
+    "total_games": 0,
+    "postponed": 0,
+    "summary": "緬懷 2026 年棒球界離開我們的逝者；讀我脣語：這是投手開始用手套遮住嘴巴的時刻嗎？；為什麼 Andy Pettitte 值得成為名人堂成員。",
+    "type": "offseason",
+    "transactions_count": 0,
+    "translated": true,
+    "news_count": 8
   }
 }
